@@ -206,6 +206,12 @@ class Settings:
         self.EVALUATION_API_KEY = os.getenv("EVALUATION_API_KEY", self.OPENAI_API_KEY)
         self.EVALUATION_SLEEP_TIME = int(os.getenv("EVALUATION_SLEEP_TIME", "10"))
 
+        # RAG & Local Embedding Configuration
+        self.MODEL_GGUF_PATH = os.getenv("MODEL_GGUF_PATH", "")
+        self.MODEL_EMBEDDING_DIMENSION = int(os.getenv("MODEL_EMBEDDING_DIMENSION", "0"))
+        self.MODEL_N_CTX = int(os.getenv("MODEL_N_CTX", "4096"))
+        self.MODEL_N_GPU_LAYERS = int(os.getenv("MODEL_N_GPU_LAYERS", "0"))
+        
         # Apply environment-specific settings
         self.apply_environment_settings()
 
